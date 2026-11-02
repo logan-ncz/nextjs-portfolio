@@ -20,13 +20,18 @@
 		}
 
 		li {
+			position: relative;
 			font-weight: bold;
 			list-style: none;
+		}
 
-			&:first-child::first-letter {
-				border-bottom: 2px solid $colorPrincipaly;
-				transition: 0.2s all ease-in-out;
-			}
+		li:first-child a::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			bottom: -5%;
+			width: 20%;
+			border-bottom: 2px solid $color-primary;
 		}
 
 		a {
@@ -41,7 +46,7 @@
 				left: 0;
 				bottom: -5%;
 				width: 0;
-				border-bottom: 2px solid $colorPrincipaly;
+				border-bottom: 2px solid $color-primary;
 				animation: border_anim 0.3s linear forwards;
 			}
 		}
@@ -66,13 +71,13 @@
 	//   background: none;
 	//   color: #fff;
 	//   font-size: 1.8rem;
-	//   border: 1px solid $colorPrincipaly;
+	//   border: 1px solid $color-primary;
 	//   border-radius: 10px;
 	//   transition: color 0.25s;
 	//   margin: 0 2rem;
 
 	//   :hover {
-	//     color: $colorPrincipaly;
+	//     color: $color-primary;
 	//   }
 	// }
 }

@@ -1,3 +1,5 @@
+@use "sass:color";
+
 @use "./variables" as *;
 @use "./mixins" as *;
 
@@ -36,6 +38,10 @@ body {
 			background: $scrollBarThumbHover;
 		}
 	}
+}
+
+.background {
+	transition: all 0.5s ease-in-out;
 }
 
 @keyframes loader {
@@ -85,7 +91,7 @@ a {
 	display: flex;
 	align-items: center;
 	text-align: left;
-	background-color: lighten($background, 2%);
+	background-color: color.adjust($background, $lightness: 2%);
 	margin: 0 auto;
 	padding: 2em;
 	border: $borderLayout;
@@ -123,9 +129,40 @@ a {
 	object-fit: cover;
 }
 
+.mainSocialLinks {
+	a svg {
+		transition: all 0.15s ease-in-out;
+		&:hover {
+			color: $color-primary;
+		}
+	}
+}
+
 .projectsList {
 	@include d-flex;
 	color: #fff;
+}
+
+.contact-btn {
+	border-radius: 10px;
+	background-color: $color-primary;
+	color: #fff;
+	margin: 2rem;
+	padding: 5px 15px;
+	transition: all 0.15s ease-in-out;
+
+	&:hover {
+		background-color: color.adjust($color-primary, $lightness: -10%);
+		color: #fff;
+		text-decoration: none;
+	}
+}
+
+.contact-content {
+	margin: 0 auto;
+	padding: 2em;
+	border: $borderLayout;
+	border-radius: 10px;
 }
 
 @media screen and (min-width: 551px) {

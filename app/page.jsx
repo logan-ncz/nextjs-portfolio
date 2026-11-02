@@ -3,11 +3,11 @@ import "../sass/_projects.scss";
 
 import ProjectCard from "../components/ProjectCard.js";
 import { projects } from "../data/projects.js";
-import Photo from "../assets/photo.jpg";
+// import Photo from "../assets/photo.jpg";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLinkedin, faGithub } from "@fortawesome/free-brands-svg-icons";
-import Image from "next/image";
+// import Image from "next/image";
 
 export default function Home() {
 	return (
@@ -35,22 +35,14 @@ export default function Home() {
 						</p>
 						<div className="mainSocialLinks">
 							<a href="https://github.com/logan-ncz">
-								<FontAwesomeIcon icon={faGithub} />
+								<FontAwesomeIcon icon={faGithub} width={25} height={25} />
 							</a>
 							<a href="https://www.linkedin.com/in/logan-ncz/">
-								<FontAwesomeIcon icon={faLinkedin} />
+								<FontAwesomeIcon icon={faLinkedin} width={25} height={25} />
 							</a>
 						</div>
 					</div>
 				</div>
-			</section>
-			<section>
-				<h2>Front-end Developer</h2>
-				<p>
-					J'ai d'abord exploré l'univers de l'entrepreunariat après mon Baccalauréat STI2D sans pour autant en
-					faire ma vocation finale. J'ai ensuite voulu explorer cette fois le monde du développement web et
-					j'en suis arrivé à me former en tant que Développeur Front-End sur React.js.
-				</p>
 			</section>
 			<section id="projects-list" className="projects">
 				<h2>Mes projets</h2>
@@ -58,6 +50,23 @@ export default function Home() {
 					{projects.map((project) => {
 						return <ProjectCard project={project} key={project.id} />;
 					})}
+				</div>
+			</section>
+			<section className="contact">
+				<h2>Contact</h2>
+				<div className="contact-content">
+					<p>
+						Vous avez un projet en tête ou souhaitez simplement échanger ? N'hésitez pas à me contacter :
+						<br />
+					</p>
+					<a
+						className="btn contact-btn"
+						href="https://t.me/logan_ncz"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Me contacter
+					</a>
 				</div>
 			</section>
 		</main>
