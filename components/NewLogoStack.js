@@ -13,7 +13,7 @@ function NewLogoStack({ logo }) {
 			key={logo}
 			src={require("../assets/logoStack/" + logo + ".svg")}
 			className="logoStackImg"
-			alt=""
+			alt={logo}
 			width={32}
 			height={32}
 		/>

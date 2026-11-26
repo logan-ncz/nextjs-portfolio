@@ -1,13 +1,27 @@
 @use "sass:color";
 
-$background: #0b0b0b;
-// $backgroundRoot: linear-gradient(to top, #30cfd0 0%, #330867 100%);
-$backgroundRoot: linear-gradient(to top, #d0c030 0%, #330867 100%);
-// $color-primary: #30d0d0;
-$color-primary: #d0c030;
-$color-secondary: #330867;
-$scrollBarBackground: $background;
-$scrollBarThumb: $color-primary;
-$scrollBarThumbHover: color.adjust($color-primary, $lightness: -10%);
+// Palette
+$bg: #03050c;
+$text: #edf2f7;
+$text-muted: #7b899d;
+$accent: #3c83f6;
+$accent-light: #6da2f8;
+$accent-soft: rgba(60, 131, 246, 0.1);
+$accent-glow: rgba(60, 131, 246, 0.3);
 
-$borderLayout: $color-primary solid 2px;
+// Surfaces « verre »
+$surface: rgba(18, 22, 33, 0.6);
+$surface-border: rgba(41, 46, 61, 0.5);
+$surface-border-hover: rgba(60, 131, 246, 0.4);
+
+// Mise en page
+$radius: 16px;
+$container: 1200px;
+$nav-height: 72px;
+
+$gradient-title: linear-gradient(to right, #fff, $accent-light, $accent);
+
+// Scrollbar
+$scrollBarBackground: $bg;
+$scrollBarThumb: #1f2433;
+$scrollBarThumbHover: $accent;
