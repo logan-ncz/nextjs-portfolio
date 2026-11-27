@@ -8,4 +8,5 @@ export const skills = [
 	{ name: "Sass", logo: "sass" },
 	{ name: "Jest", logo: "jest" },
 	{ name: "Node.js", logo: "nodejs" },
+	{ name: "WordPress", logo: "wordpress" },
 ];
