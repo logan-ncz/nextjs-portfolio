@@ -2,6 +2,7 @@ import "../styles/global.css";
 import "../sass/_base.scss";
 import "../sass/_layout.scss";
 
+import { Analytics } from "@vercel/analytics/next"
 import { Inter } from "next/font/google";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
 	return (
 		<html lang="fr" className={inter.variable}>
 			<body>
+				<Analytics />
 				<div id="root" className="background">
 					<header className="header">
 						<div className="container header__inner">
