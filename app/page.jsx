@@ -1,14 +1,16 @@
 import "../sass/_projects.scss";
 import "../sass/_skills.scss";
+import "../sass/_services.scss";
 
 import Image from "next/image";
 
 import ProjectCard from "../components/ProjectCard.js";
-import { projects } from "../data/projects.js";
-import { skills } from "../data/skills.js";
+import {projects} from "../data/projects.js";
+import {skills} from "../data/skills.js";
+import {services} from "../data/services.js";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLinkedin, faGithub } from "@fortawesome/free-brands-svg-icons";
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
+import {faLinkedin, faGithub} from "@fortawesome/free-brands-svg-icons";
 
 export default function Home() {
 	return (
@@ -56,7 +58,7 @@ export default function Home() {
 				<h2 className="section__title">Mes technologies</h2>
 				<p className="section__lead">Les langages et outils que je maîtrise.</p>
 				<ul className="skills-list">
-					{skills.map(({ name, logo }) => (
+					{skills.map(({name, logo}) => (
 						<li className="skills-list__item" key={logo}>
 							<Image
 								className="skills-list__logo"
@@ -71,12 +73,25 @@ export default function Home() {
 				</ul>
 			</section>
 
+			<section id="services" className="section container">
+				<p className="eyebrow">Services</p>
+				<h2 className="section__title">Mes services</h2>
+				<p className="section__lead">Ce que je peux vous offrir.</p>
+
+				<ul className="services-slider" tabIndex={0} aria-label="Mes services">
+					{services.map(({name, description}) => (
+						<li className="service-card" key={name}>
+							<h3 className="service-card__title">{name}</h3>
+							<p className="service-card__description">{description}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+
 			<section id="projects" className="section container">
 				<p className="eyebrow">Portfolio</p>
 				<h2 className="section__title">Mes projets</h2>
-				<p className="section__lead">
-					Une sélection de projets réalisés en React, Redux et JavaScript.
-				</p>
+				<p className="section__lead">Une sélection de projets réalisés en React, Redux et JavaScript.</p>
 				<div className="projects-list__content">
 					{projects.map((project) => (
 						<ProjectCard project={project} key={project.id} />

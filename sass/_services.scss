@@ -1,0 +1,82 @@
+@use "./variables" as *;
+
+.services-slider {
+	display: flex;
+	gap: 1.25rem;
+	margin: 2rem 0 0;
+	padding: 0.5rem 0 2.5rem;
+	list-style: none;
+	text-align: left;
+
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	overscroll-behavior-x: contain;
+	-webkit-overflow-scrolling: touch;
+
+	/* barre de scroll discrète */
+	scrollbar-width: thin;
+	scrollbar-color: currentColor transparent;
+}
+
+.service-card {
+	flex: 0 0 85%; /* mobile : une card + aperçu de la suivante */
+	scroll-snap-align: start;
+
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	padding: 1.75rem;
+	border: 1px solid rgba(128, 128, 128, 0.25);
+	border-radius: 1rem;
+	background: rgba(128, 128, 128, 0.06);
+	transition:
+		transform 0.25s ease,
+		border-color 0.25s ease;
+
+	&:hover {
+		transform: translateY(-4px);
+		border-color: $surface-border-hover;
+		box-shadow: 0 12px 40px -12px $accent-glow;
+	}
+}
+
+.service-card__title {
+	margin: 0;
+	font-size: 1.25rem;
+}
+
+.service-card__description {
+	margin: 0;
+	opacity: 0.8;
+	line-height: 1.6;
+}
+
+/* Tablette : 2 cards visibles */
+@media (min-width: 640px) {
+	.service-card {
+		flex-basis: calc((100% - 1.25rem) / 2);
+	}
+}
+
+/* Desktop : 3 cards visibles */
+@media (min-width: 1024px) {
+	.service-card {
+		flex-basis: calc((100% - 2.5rem) / 3);
+	}
+}
+
+/* Focus clavier visible sur le slider */
+.services-slider:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.services-slider {
+		scroll-behavior: auto;
+	}
+	.service-card {
+		transition: none;
+	}
+}

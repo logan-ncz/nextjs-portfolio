@@ -2,23 +2,23 @@ import "../styles/global.css";
 import "../sass/_base.scss";
 import "../sass/_layout.scss";
 
-import { Analytics } from "@vercel/analytics/next"
-import { Inter } from "next/font/google";
-import { config } from "@fortawesome/fontawesome-svg-core";
+import {Analytics} from "@vercel/analytics/next";
+import {Inter} from "next/font/google";
+import {config} from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLinkedin, faGithub } from "@fortawesome/free-brands-svg-icons";
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
+import {faLinkedin, faGithub} from "@fortawesome/free-brands-svg-icons";
 
 config.autoAddCss = false;
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const inter = Inter({subsets: ["latin"], variable: "--font-inter", display: "swap"});
 
 export const metadata = {
 	title: "Logan Nochez — Développeur Front-End React.js",
 	description: "Portfolio de Logan Nochez, développeur front-end React.js",
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({children}) {
 	return (
 		<html lang="fr" className={inter.variable}>
 			<body>
@@ -27,7 +27,7 @@ export default function RootLayout({ children }) {
 					<header className="header">
 						<div className="container header__inner">
 							<a href="#root" className="header__logo">
-								Logan<span>Nochez</span>
+								Logan <span>Nochez</span>
 							</a>
 							<ul className="header__nav">
 								<li>
@@ -35,6 +35,9 @@ export default function RootLayout({ children }) {
 								</li>
 								<li>
 									<a href="#skills">Technologies</a>
+								</li>
+								<li>
+									<a href="#services">Services</a>
 								</li>
 								<li>
 									<a href="#projects">Projets</a>
